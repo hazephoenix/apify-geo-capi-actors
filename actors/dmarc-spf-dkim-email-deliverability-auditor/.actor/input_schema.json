@@ -1,0 +1,33 @@
+{
+  "title": "DMARC, SPF, DKIM, MX & BIMI Email Deliverability Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or Website URLs (Up to 50)",
+      "type": "array",
+      "description": "Domain names or URLs (e.g. 'stripe.com' or 'https://example.com') to audit for DMARC, SPF (including 10-lookup PermError), DKIM selectors, MX provider, BIMI, and MTA-STS.",
+      "editor": "stringList",
+      "default": [
+        "stripe.com",
+        "shopify.com"
+      ]
+    },
+    "customDkimSelectors": {
+      "title": "Extra DKIM Selectors (Optional)",
+      "type": "array",
+      "description": "Additional DKIM selector prefixes to probe alongside defaults (google, selector1, selector2, k1, s1, s2, kl, kl2, default, mail).",
+      "editor": "stringList",
+      "default": []
+    },
+    "chargePayPerEvent": {
+      "title": "Enable Pay-Per-Event Charging",
+      "type": "boolean",
+      "description": "Charges `domain-deliverability-audited` PPE event per audited domain in Apify Store.",
+      "default": true
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}
