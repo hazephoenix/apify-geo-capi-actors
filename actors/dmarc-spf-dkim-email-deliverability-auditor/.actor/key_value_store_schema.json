@@ -1,0 +1,15 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Email Deliverability Audit Key-Value Store",
+  "description": "Stores Actor input and batch run SUMMARY counts.",
+  "collections": {
+    "summary": {
+      "title": "Run Summary",
+      "description": "Aggregated processed domain counts and average deliverability score.",
+      "key": "SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}
