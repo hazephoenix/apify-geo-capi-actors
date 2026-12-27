@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Email Deliverability & DNS Security Audit Output",
+  "description": "Direct links to the formatted DMARC/SPF/DKIM/MX overview table, raw JSON dataset, and batch SUMMARY.",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Deliverability Overview Table",
+      "description": "Formatted table showing domain score, grade, MX provider, DMARC policy, SPF lookup count, and issues.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "results": {
+      "type": "string",
+      "title": "Full Deliverability Results (JSON)",
+      "description": "Complete JSON dataset items including raw TXT records, DKIM selectors, and SHA-256 verification receipts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&clean=true"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Batch Run Summary (Key-Value Store)",
+      "description": "Aggregated counts written to SUMMARY key.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/SUMMARY"
+    }
+  }
+}
