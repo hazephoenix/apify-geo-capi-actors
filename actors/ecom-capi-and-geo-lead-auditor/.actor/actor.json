@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "ecom-capi-and-geo-lead-auditor",
+  "title": "Shopify & E-Commerce Meta CAPI, Ad Pixel & GEO Lead Auditor",
+  "description": "Zero-proxy B2B agency lead qualifier for Shopify, WooCommerce & D2C brands: passively detects active paid ad pixels (Meta Pixel, TikTok, GTM, Klaviyo), missing CAPI eventID deduplication, AI Search (/llms.txt & Product JSON-LD) gaps, and public contact emails.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": false
+}
