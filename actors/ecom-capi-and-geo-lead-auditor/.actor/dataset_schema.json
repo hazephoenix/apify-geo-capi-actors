@@ -1,0 +1,107 @@
+{
+  "actorSpecification": 1,
+  "title": "Shopify & E-Commerce Meta CAPI, Ad Pixel & GEO Lead Auditor \u2014 Dataset",
+  "description": "Structured per-target diagnostic records and SHA-256 verification receipts.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "title": "Succeeded"
+      },
+      "target": {
+        "type": "string",
+        "title": "Storefront URL"
+      },
+      "platform": {
+        "type": "string",
+        "title": "E-Commerce Platform"
+      },
+      "b2b_lead_score": {
+        "type": "integer",
+        "title": "B2B Lead Score (0-100)"
+      },
+      "lead_tier": {
+        "type": "string",
+        "title": "Lead Qualification Tier"
+      },
+      "gaps_count": {
+        "type": "integer",
+        "title": "Detected Gaps"
+      },
+      "contacts": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Public Contact Emails"
+      },
+      "paid_growth_signals": {
+        "type": "object",
+        "title": "Paid Ad Pixels & Klaviyo"
+      },
+      "ai_visibility": {
+        "type": "object",
+        "title": "AI Shopping Visibility"
+      },
+      "gaps": {
+        "type": "array",
+        "title": "Detailed Engineering Gaps"
+      },
+      "receipt_sha256": {
+        "type": "string",
+        "title": "SHA-256 Receipt"
+      }
+    },
+    "required": [
+      "ok",
+      "target"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Key audit scores, findings counts, and SHA-256 verification receipts.",
+      "transformation": {
+        "fields": [
+          "target",
+          "platform",
+          "b2b_lead_score",
+          "lead_tier",
+          "gaps_count",
+          "contacts"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": {
+            "label": "Storefront",
+            "format": "link"
+          },
+          "platform": {
+            "label": "Platform",
+            "format": "text"
+          },
+          "b2b_lead_score": {
+            "label": "Lead Score",
+            "format": "number"
+          },
+          "lead_tier": {
+            "label": "Lead Tier",
+            "format": "text"
+          },
+          "gaps_count": {
+            "label": "Gaps",
+            "format": "number"
+          },
+          "contacts": {
+            "label": "Contact Emails",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}

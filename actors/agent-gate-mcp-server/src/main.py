@@ -55,6 +55,7 @@ async def _run_apify_batch() -> None:
                     pass
 
 
+        await Actor.set_value("SUMMARY", {"ok": True, "processed_count": len(items), "ok_count": sum(1 for x in items if x.get("ok"))})
 def selftest() -> int:
     rc = agent_gate_mcp_server.selftest()
     assert rc == 0

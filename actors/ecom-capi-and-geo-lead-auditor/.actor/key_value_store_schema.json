@@ -1,0 +1,15 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Shopify & E-Commerce Meta CAPI, Ad Pixel & GEO Lead Auditor \u2014 Key-Value Store",
+  "description": "Stores Actor input and aggregated SUMMARY metadata for each run.",
+  "collections": {
+    "summary": {
+      "title": "Run Summary",
+      "description": "Aggregated batch processing counts written at the end of each run.",
+      "key": "SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

@@ -326,6 +326,7 @@ async def _run_apify_cloud() -> None:
                     pass
 
 
+        await Actor.set_value("SUMMARY", {"ok": True, "processed_count": len(results), "ok_count": sum(1 for x in results if x.get("ok"))})
 def selftest() -> int:
     sample_html = """
     <html><head>

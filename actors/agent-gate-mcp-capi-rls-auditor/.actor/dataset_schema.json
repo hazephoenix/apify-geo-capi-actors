@@ -1,0 +1,104 @@
+{
+  "actorSpecification": 1,
+  "title": "AI Visibility (GEO), Meta CAPI, MCP & Supabase RLS Auditor \u2014 Dataset",
+  "description": "Structured per-target diagnostic records and SHA-256 verification receipts.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "title": "Succeeded"
+      },
+      "target": {
+        "type": "string",
+        "title": "Target URL / Manifest"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Audit Mode"
+      },
+      "score": {
+        "type": "integer",
+        "title": "Audit Score (0-100)"
+      },
+      "grade": {
+        "type": "string",
+        "title": "Letter Grade"
+      },
+      "findings_count": {
+        "type": "integer",
+        "title": "Findings Count"
+      },
+      "has_llms_txt": {
+        "type": "boolean",
+        "title": "Has /llms.txt"
+      },
+      "has_json_ld_schema": {
+        "type": "boolean",
+        "title": "Has Schema.org JSON-LD"
+      },
+      "findings": {
+        "type": "array",
+        "title": "Detailed Findings"
+      },
+      "receipt_sha256": {
+        "type": "string",
+        "title": "SHA-256 Verification Receipt"
+      },
+      "ts_utc": {
+        "type": "string",
+        "title": "Timestamp (UTC)"
+      }
+    },
+    "required": [
+      "ok",
+      "target"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Key audit scores, findings counts, and SHA-256 verification receipts.",
+      "transformation": {
+        "fields": [
+          "target",
+          "mode",
+          "score",
+          "grade",
+          "findings_count",
+          "receipt_sha256"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": {
+            "label": "Target",
+            "format": "text"
+          },
+          "mode": {
+            "label": "Audit Mode",
+            "format": "text"
+          },
+          "score": {
+            "label": "Score (0-100)",
+            "format": "number"
+          },
+          "grade": {
+            "label": "Grade",
+            "format": "text"
+          },
+          "findings_count": {
+            "label": "Findings",
+            "format": "number"
+          },
+          "receipt_sha256": {
+            "label": "SHA-256 Receipt",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

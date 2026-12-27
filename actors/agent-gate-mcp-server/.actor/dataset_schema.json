@@ -1,0 +1,96 @@
+{
+  "actorSpecification": 1,
+  "title": "agent-gate Remote MCP Server (Supabase RLS, CAPI & GEO) \u2014 Dataset",
+  "description": "Structured per-target diagnostic records and SHA-256 verification receipts.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "title": "Clean Pass (0 Findings)"
+      },
+      "target": {
+        "type": "string",
+        "title": "Audited Target"
+      },
+      "security_score": {
+        "type": "integer",
+        "title": "Security & Telemetry Score"
+      },
+      "grade": {
+        "type": "string",
+        "title": "Grade"
+      },
+      "findings_count": {
+        "type": "integer",
+        "title": "Findings Count"
+      },
+      "critical_count": {
+        "type": "integer",
+        "title": "Critical Count"
+      },
+      "findings": {
+        "type": "array",
+        "title": "Detailed Findings"
+      },
+      "telemetry": {
+        "type": "object",
+        "title": "Live GEO, CAPI & DMARC Telemetry"
+      },
+      "receipt_sha256": {
+        "type": "string",
+        "title": "SHA-256 Receipt"
+      }
+    },
+    "required": [
+      "ok",
+      "target"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Key audit scores, findings counts, and SHA-256 verification receipts.",
+      "transformation": {
+        "fields": [
+          "target",
+          "security_score",
+          "grade",
+          "findings_count",
+          "critical_count",
+          "receipt_sha256"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": {
+            "label": "Target",
+            "format": "text"
+          },
+          "security_score": {
+            "label": "Score (0-100)",
+            "format": "number"
+          },
+          "grade": {
+            "label": "Grade",
+            "format": "text"
+          },
+          "findings_count": {
+            "label": "Findings",
+            "format": "number"
+          },
+          "critical_count": {
+            "label": "Critical",
+            "format": "number"
+          },
+          "receipt_sha256": {
+            "label": "SHA-256 Receipt",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

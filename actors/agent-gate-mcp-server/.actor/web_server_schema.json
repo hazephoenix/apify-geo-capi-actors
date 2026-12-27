@@ -1,0 +1,114 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "agent-gate Streamable HTTP MCP Server",
+    "version": "2.6.0",
+    "description": "Zero-dependency JSON-RPC 2.0 Streamable HTTP Model Context Protocol (MCP) Server for deterministic Supabase RLS, MCP manifest, Meta CAPI, DMARC, and AI Search (/llms.txt & Schema.org) audits."
+  },
+  "paths": {
+    "/mcp": {
+      "get": {
+        "operationId": "getMcpDiscovery",
+        "summary": "Get Streamable HTTP MCP server capabilities and active tools",
+        "responses": {
+          "200": {
+            "description": "MCP server metadata and active read-only tool names",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postMcpJsonRpc",
+        "summary": "Execute JSON-RPC 2.0 Streamable HTTP MCP request (initialize, tools/list, tools/call)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "example": "2.0"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "example": "tools/list"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted JSON-RPC notification"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Healthprobe endpoint for Apify Standby container readiness",
+        "responses": {
+          "200": {
+            "description": "Server healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/mcp.json": {
+      "get": {
+        "operationId": "getWellKnownMcp",
+        "summary": "Well-known MCP discovery manifest",
+        "responses": {
+          "200": {
+            "description": "MCP discovery JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

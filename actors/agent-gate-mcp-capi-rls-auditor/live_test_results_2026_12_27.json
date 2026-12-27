@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "count": 3,
+  "results": [
+    {
+      "ok": true,
+      "target": "https://supabase.com",
+      "mode": "ai_visibility_geo_llms",
+      "ts_utc": "2026-12-27T12:44:36+00:00",
+      "ai_crawler_access": {
+        "GPTBot": "ALLOW_DEFAULT",
+        "OAI-SearchBot": "ALLOW_DEFAULT",
+        "ChatGPT-User": "ALLOW_DEFAULT",
+        "ClaudeBot": "ALLOW_DEFAULT",
+        "PerplexityBot": "ALLOW_DEFAULT",
+        "Google-Extended": "ALLOW_DEFAULT"
+      },
+      "has_llms_txt": true,
+      "has_json_ld_schema": true,
+      "score": 100,
+      "grade": "A",
+      "findings_count": 0,
+      "findings": [],
+      "receipt_sha256": "d4c13d03966c4167fa0bcc6c5a628a89a5336a55381f729dca2f52679200a7f5",
+      "disclaimer": "Engineering QA & passive static/telemetry diagnostic only (not legal advice under Thailand Lawyers Act B.E. 2528 or any other jurisdiction). Consult qualified legal counsel for formal regulatory compliance."
+    },
+    {
+      "ok": true,
+      "target": "https://contra.com",
+      "mode": "ai_visibility_geo_llms",
+      "ts_utc": "2026-12-27T12:44:38+00:00",
+      "ai_crawler_access": {
+        "GPTBot": "ALLOW_DEFAULT",
+        "OAI-SearchBot": "ALLOW_DEFAULT",
+        "ChatGPT-User": "ALLOW_DEFAULT",
+        "ClaudeBot": "ALLOW_DEFAULT",
+        "PerplexityBot": "ALLOW_DEFAULT",
+        "Google-Extended": "ALLOW_DEFAULT"
+      },
+      "has_llms_txt": false,
+      "has_json_ld_schema": true,
+      "score": 88,
+      "grade": "B",
+      "findings_count": 1,
+      "findings": [
+        {
+          "rule": "MISSING_LLMS_TXT_ENDPOINT",
+          "severity": "MEDIUM",
+          "detail": "No clean `/llms.txt` markdown index found for LLM/agent ingestion."
+        }
+      ],
+      "receipt_sha256": "ff119c2b22513ccd41fa97f8d979cc36144c8ca3b17a5acb2da80f2208344f3f",
+      "disclaimer": "Engineering QA & passive static/telemetry diagnostic only (not legal advice under Thailand Lawyers Act B.E. 2528 or any other jurisdiction). Consult qualified legal counsel for formal regulatory compliance."
+    },
+    {
+      "ok": true,
+      "target": "https://apify.com",
+      "mode": "ai_visibility_geo_llms",
+      "ts_utc": "2026-12-27T12:44:40+00:00",
+      "ai_crawler_access": {
+        "GPTBot": "ALLOW_DEFAULT",
+        "OAI-SearchBot": "ALLOW_DEFAULT",
+        "ChatGPT-User": "ALLOW_DEFAULT",
+        "ClaudeBot": "ALLOW_DEFAULT",
+        "PerplexityBot": "ALLOW_DEFAULT",
+        "Google-Extended": "ALLOW_DEFAULT"
+      },
+      "has_llms_txt": true,
+      "has_json_ld_schema": true,
+      "score": 100,
+      "grade": "A",
+      "findings_count": 0,
+      "findings": [],
+      "receipt_sha256": "838c05276611c624eb7fd7f86ac3783ee876d0fafdbe35c26c9d9b5ec196341e",
+      "disclaimer": "Engineering QA & passive static/telemetry diagnostic only (not legal advice under Thailand Lawyers Act B.E. 2528 or any other jurisdiction). Consult qualified legal counsel for formal regulatory compliance."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "actorSpecification": 1,
+  "title": "llms.txt Generator & AI Search (GEO) JSON-LD Schema Builder \u2014 Dataset",
+  "description": "Structured per-target diagnostic records and SHA-256 verification receipts.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ok": {
+        "type": "boolean",
+        "title": "Succeeded"
+      },
+      "target": {
+        "type": "string",
+        "title": "Target URL"
+      },
+      "site_title": {
+        "type": "string",
+        "title": "Detected Brand Title"
+      },
+      "entity_type": {
+        "type": "string",
+        "title": "Schema.org Entity Type"
+      },
+      "pages_indexed": {
+        "type": "integer",
+        "title": "Pages Indexed in /llms.txt"
+      },
+      "existing_llms_txt": {
+        "type": "boolean",
+        "title": "Already Had /llms.txt"
+      },
+      "existing_json_ld": {
+        "type": "boolean",
+        "title": "Already Had JSON-LD"
+      },
+      "critical_noindex_detected": {
+        "type": "boolean",
+        "title": "Critical Homepage Noindex"
+      },
+      "llms_txt": {
+        "type": "string",
+        "title": "Generated /llms.txt Markdown"
+      },
+      "json_ld_script_tag": {
+        "type": "string",
+        "title": "Generated JSON-LD Script Tag"
+      },
+      "robots_txt_ai_snippet": {
+        "type": "string",
+        "title": "AI Crawler robots.txt Snippet"
+      },
+      "receipt_sha256": {
+        "type": "string",
+        "title": "SHA-256 Receipt"
+      }
+    },
+    "required": [
+      "ok",
+      "target"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Key audit scores, findings counts, and SHA-256 verification receipts.",
+      "transformation": {
+        "fields": [
+          "target",
+          "site_title",
+          "entity_type",
+          "pages_indexed",
+          "existing_llms_txt",
+          "existing_json_ld",
+          "llms_txt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": {
+            "label": "Website",
+            "format": "link"
+          },
+          "site_title": {
+            "label": "Brand Title",
+            "format": "text"
+          },
+          "entity_type": {
+            "label": "Entity Type",
+            "format": "text"
+          },
+          "pages_indexed": {
+            "label": "Pages Indexed",
+            "format": "number"
+          },
+          "existing_llms_txt": {
+            "label": "Had /llms.txt",
+            "format": "boolean"
+          },
+          "existing_json_ld": {
+            "label": "Had JSON-LD",
+            "format": "boolean"
+          },
+          "llms_txt": {
+            "label": "Generated /llms.txt",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

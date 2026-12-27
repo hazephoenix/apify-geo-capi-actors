@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "llms.txt Generator & AI Search (GEO) JSON-LD Schema Builder \u2014 Output",
+  "description": "Direct access to structured dataset table views, raw JSON audit items, and batch run summary.",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Audit Overview Table",
+      "description": "Formatted table view of audited targets, scores, and findings.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "results": {
+      "type": "string",
+      "title": "Full Results (Clean JSON)",
+      "description": "Complete JSON dataset items including SHA-256 verification receipts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&clean=true"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Batch Run Summary (Key-Value Store)",
+      "description": "Aggregated processed count and pass summary stored under SUMMARY key.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/SUMMARY"
+    }
+  }
+}
