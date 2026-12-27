@@ -1,0 +1,47 @@
+{
+  "title": "llms.txt Generator & AI Search (GEO) Schema Builder Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targetUrls": {
+      "title": "Website Root URLs (Max 10)",
+      "type": "array",
+      "description": "Public website URLs to generate /llms.txt, Schema.org JSON-LD, and AI-crawler robots.txt snippets for.",
+      "editor": "stringList",
+      "default": [
+        "https://www.stemcells21.com",
+        "https://contra.com"
+      ]
+    },
+    "entityType": {
+      "title": "Schema.org Entity Type",
+      "type": "string",
+      "description": "Primary Schema.org entity type for generated application/ld+json markup.",
+      "enum": [
+        "Organization",
+        "MedicalClinic",
+        "SoftwareApplication",
+        "OnlineStore",
+        "ProfessionalService"
+      ],
+      "default": "Organization"
+    },
+    "maxLinksPerSite": {
+      "title": "Max Core Pages per Site in /llms.txt",
+      "type": "integer",
+      "description": "Maximum number of internal navigation/sitemap pages to summarize inside /llms.txt (3 to 25).",
+      "default": 12,
+      "minimum": 3,
+      "maximum": 25
+    },
+    "chargePayPerEvent": {
+      "title": "Enable Pay-Per-Event Charging",
+      "type": "boolean",
+      "description": "Charges `llms-pack-generated` PPE event per processed domain on Apify Store.",
+      "default": true
+    }
+  },
+  "required": [
+    "targetUrls"
+  ]
+}

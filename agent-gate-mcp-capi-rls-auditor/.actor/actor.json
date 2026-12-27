@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "agent-gate-mcp-capi-rls-auditor",
+  "title": "AI Visibility (GEO), Meta CAPI, MCP & Supabase RLS Auditor",
+  "description": "4-in-1 passive zero-proxy diagnostic Actor: audits AI Search Visibility (GPTBot, ClaudeBot, PerplexityBot, /llms.txt, JSON-LD Schema.org, accidental noindex), Meta Pixel/CAPI pre-consent & eventID deduplication, MCP tool-poisoning manifests, and Supabase public OpenAPI RLS exposure.",
+  "version": "0.2",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": false
+}

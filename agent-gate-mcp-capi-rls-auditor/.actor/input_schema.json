@@ -1,0 +1,45 @@
+{
+  "title": "Agent-Gate 4-in-1 Zero-Proxy Security, CAPI, RLS & AI-Visibility (GEO) Audit Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Audit Mode",
+      "type": "string",
+      "description": "Choose passive zero-proxy audit mode: (1) Meta CAPI & pre-consent telemetry, (2) MCP tool manifest security, (3) Supabase public OpenAPI RLS surface, or (4) AI-Visibility & GEO (GPTBot/ClaudeBot/PerplexityBot robots.txt + llms.txt + JSON-LD).",
+      "enum": [
+        "url_telemetry_capi",
+        "mcp_manifest_security",
+        "supabase_openapi_surface",
+        "ai_visibility_geo_llms"
+      ],
+      "default": "ai_visibility_geo_llms"
+    },
+    "targetUrls": {
+      "title": "Target Public URLs (Max 10)",
+      "type": "array",
+      "description": "List of public URLs to inspect passively via HTTP GET (zero proxy, zero active probing).",
+      "editor": "stringList",
+      "default": [
+        "https://supabase.com",
+        "https://apify.com"
+      ]
+    },
+    "mcpManifestJson": {
+      "title": "Raw MCP Tools Manifest JSON (Optional)",
+      "type": "string",
+      "description": "Paste raw MCP `tools/list` or `mcp.json` schema string for deterministic prompt-injection, mutating-verb, and TOFU SHA-256 pinning verification.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "chargePayPerEvent": {
+      "title": "Enable Pay-Per-Event Charging (Apify Store)",
+      "type": "boolean",
+      "description": "Charges `audit-completed` PPE event per audited target when hosted on Apify Store.",
+      "default": true
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

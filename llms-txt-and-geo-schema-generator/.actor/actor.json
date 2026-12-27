@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "llms-txt-and-geo-schema-generator",
+  "title": "llms.txt Generator & AI Search (GEO) JSON-LD Schema Builder",
+  "description": "Zero-proxy AI Search Optimization (AEO/GEO) generator: crawls a website's public homepage and sitemap/navigation links via lightweight HTTP to generate a production-ready /llms.txt markdown index, Schema.org JSON-LD snippet, and AI-crawler robots.txt rules for ChatGPT, Claude, and Perplexity.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": false
+}
