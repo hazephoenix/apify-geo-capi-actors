@@ -1,0 +1,29 @@
+{
+  "title": "agent-gate Remote MCP Server & Batch Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targetUrls": {
+      "title": "Public HTTPS Website URLs (Batch Mode)",
+      "type": "array",
+      "description": "In batch mode, passively audits each URL for /llms.txt, Schema.org JSON-LD, AI crawler rules, Meta CAPI eventID dedup, HSTS & DMARC. In Standby mode, connect any MCP client to POST /mcp.",
+      "editor": "stringList",
+      "default": [
+        "https://hazephoenix.github.io"
+      ]
+    },
+    "codeSnippet": {
+      "title": "Optional SQL / Webhook / HTML Snippet to Audit",
+      "type": "string",
+      "description": "Optional raw SQL/TS/JS/HTML snippet to audit via agent-gate v2.6.0.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "chargePayPerEvent": {
+      "title": "Enable Pay-Per-Event Charging",
+      "type": "boolean",
+      "description": "Charges `mcp-audit-call` event in Apify Store.",
+      "default": true
+    }
+  }
+}
