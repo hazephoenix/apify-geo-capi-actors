@@ -1,0 +1,26 @@
+{
+  "title": "Shopify & E-Commerce Meta CAPI, Ad Pixel & GEO Lead Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targetUrls": {
+      "title": "E-Commerce Storefront URLs (Max 15)",
+      "type": "array",
+      "description": "List of public D2C / Shopify / WooCommerce storefront URLs to audit passively.",
+      "editor": "stringList",
+      "default": [
+        "https://glowfullyskin.com",
+        "https://rise.coffee"
+      ]
+    },
+    "chargePayPerEvent": {
+      "title": "Enable Pay-Per-Event Charging",
+      "type": "boolean",
+      "description": "Charges `ecom-lead-audited` PPE event per successfully audited storefront.",
+      "default": true
+    }
+  },
+  "required": [
+    "targetUrls"
+  ]
+}
