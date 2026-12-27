@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "dmarc-spf-dkim-email-deliverability-auditor",
+  "title": "DMARC, SPF, DKIM, MX & BIMI Email Deliverability Auditor",
+  "description": "Zero-proxy bulk DNS email deliverability & spoofing auditor for B2B agencies, Klaviyo/Shopify stores, and security teams: checks DMARC (p=none/missing/pct), SPF (RFC 7208 10-lookup PermError limit), common DKIM selectors, MX provider, BIMI, and MTA-STS via Cloudflare DoH.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "usesStandbyMode": false
+}
