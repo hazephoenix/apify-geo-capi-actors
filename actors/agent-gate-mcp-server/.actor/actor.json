@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "agent-gate-mcp-server",
+  "title": "agent-gate Remote MCP Server (Supabase RLS, CAPI & GEO)",
+  "description": "Standby Streamable HTTP MCP Server (/mcp) for AI agents: passively audits websites for /llms.txt, Schema.org JSON-LD, Meta CAPI eventID deduplication & DMARC, plus static SQL RLS & MCP manifest security gates.",
+  "version": "2.6",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp"
+}
