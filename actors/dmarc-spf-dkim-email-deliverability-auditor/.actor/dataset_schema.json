@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "title": "DMARC, SPF, DKIM, MX & BIMI Deliverability Dataset",
+  "description": "Structured per-domain DNS email deliverability & anti-spoofing findings.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ok": { "type": "boolean", "title": "Succeeded" },
+      "domain": { "type": "string", "title": "Domain" },
+      "deliverability_score": { "type": "integer", "title": "Score (0-100)" },
+      "grade": { "type": "string", "title": "Grade" },
+      "mx_provider": { "type": "string", "title": "Detected MX Mail Provider" },
+      "dmarc_policy": { "type": "string", "title": "DMARC Policy" },
+      "dmarc_pct": { "type": "integer", "title": "DMARC Enforcement %" },
+      "spf_present": { "type": "boolean", "title": "SPF Present" },
+      "spf_dns_lookups": { "type": "integer", "title": "SPF DNS Lookups (Max 10)" },
+      "dkim_selectors_found": { "type": "array", "items": { "type": "string" }, "title": "Detected DKIM Selectors" },
+      "has_bimi": { "type": "boolean", "title": "Has BIMI" },
+      "has_mta_sts": { "type": "boolean", "title": "Has MTA-STS" },
+      "issues_count": { "type": "integer", "title": "Issues Count" },
+      "issues": { "type": "array", "title": "Detailed Issues" },
+      "receipt_sha256": { "type": "string", "title": "SHA-256 Receipt" }
+    },
+    "required": ["ok", "domain"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Email deliverability score, MX provider, DMARC policy, SPF lookups, and detected DKIM selectors.",
+      "transformation": {
+        "fields": [
+          "domain",
+          "deliverability_score",
+          "grade",
+          "mx_provider",
+          "dmarc_policy",
+          "spf_dns_lookups",
+          "dkim_selectors_found",
+          "issues_count"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "deliverability_score": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "mx_provider": { "label": "Mail Provider", "format": "text" },
+          "dmarc_policy": { "label": "DMARC Policy", "format": "text" },
+          "spf_dns_lookups": { "label": "SPF Lookups", "format": "number" },
+          "dkim_selectors_found": { "label": "DKIM Selectors", "format": "array" },
+          "issues_count": { "label": "Issues", "format": "number" }
+        }
+      }
+    }
+  }
+}
